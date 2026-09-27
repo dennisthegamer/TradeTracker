@@ -11,7 +11,7 @@ import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.client.resources.language.I18n;
 import net.minecraft.network.chat.Component;
 import org.jetbrains.annotations.NotNull;
-import org.lwjgl.glfw.GLFW;
+import com.mojang.blaze3d.platform.InputConstants;
 
 import java.util.List;
 
@@ -300,23 +300,23 @@ public class VillagerDetailScreen extends Screen {
         int keyCode = event.key();
 
         if (editingTag) {
-            if (keyCode == GLFW.GLFW_KEY_BACKSPACE) {
+            if (keyCode == InputConstants.KEY_BACKSPACE) {
                 if (!tagBuffer.isEmpty()) tagBuffer = tagBuffer.substring(0, tagBuffer.length() - 1);
                 return true;
             }
-            if (keyCode == GLFW.GLFW_KEY_ENTER || keyCode == GLFW.GLFW_KEY_KP_ENTER) {
+            if (keyCode == InputConstants.KEY_RETURN || keyCode == InputConstants.KEY_NUMPADENTER) {
                 store.setCustomTag(villagerUuid, tagBuffer);
                 editingTag = false;
                 return true;
             }
-            if (keyCode == GLFW.GLFW_KEY_ESCAPE) {
+            if (keyCode == InputConstants.KEY_ESCAPE) {
                 editingTag = false;
                 return true;
             }
             return true;
         }
 
-        if (keyCode == GLFW.GLFW_KEY_ESCAPE) {
+        if (keyCode == InputConstants.KEY_ESCAPE) {
             goBack();
             return true;
         }
@@ -327,7 +327,7 @@ public class VillagerDetailScreen extends Screen {
     @Override
     public boolean mouseClicked(@NotNull MouseButtonEvent event, boolean consumed) {
         if (consumed) return false;
-        if (event.button() != 0) return super.mouseClicked(event, consumed);
+        if (event.button() != InputConstants.MOUSE_BUTTON_LEFT) return super.mouseClicked(event, consumed);
 
         int mouseX = (int) event.x();
         int mouseY = (int) event.y();

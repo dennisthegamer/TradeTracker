@@ -10,7 +10,7 @@ import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.client.resources.language.I18n;
 import net.minecraft.network.chat.Component;
 import org.jetbrains.annotations.NotNull;
-import org.lwjgl.glfw.GLFW;
+import com.mojang.blaze3d.platform.InputConstants;
 
 import java.util.Comparator;
 import java.util.List;
@@ -191,7 +191,7 @@ public class VillagerListScreen extends TradeTrackerTabScreen {
     public boolean keyPressed(@NotNull KeyEvent event) {
         int keyCode = event.key();
 
-        if (keyCode == GLFW.GLFW_KEY_BACKSPACE) {
+        if (keyCode == InputConstants.KEY_BACKSPACE) {
             if (!search.isEmpty()) {
                 search = search.substring(0, search.length() - 1);
                 scrollOffset = 0;
@@ -199,13 +199,13 @@ public class VillagerListScreen extends TradeTrackerTabScreen {
             return true;
         }
 
-        if (keyCode == GLFW.GLFW_KEY_TAB) {
+        if (keyCode == InputConstants.KEY_TAB) {
             sortMode = sortMode == SortMode.LAST_SEEN ? SortMode.PROFESSION : SortMode.LAST_SEEN;
             scrollOffset = 0;
             return true;
         }
 
-        if (keyCode == GLFW.GLFW_KEY_ESCAPE) {
+        if (keyCode == InputConstants.KEY_ESCAPE) {
             if (!search.isEmpty()) {
                 search = "";
                 scrollOffset = 0;
@@ -222,7 +222,7 @@ public class VillagerListScreen extends TradeTrackerTabScreen {
     public boolean mouseClicked(@NotNull MouseButtonEvent event, boolean consumed) {
         if (consumed) return false;
         if (handleSidebarClick(event)) return true;
-        if (event.button() != 0) return super.mouseClicked(event, consumed);
+        if (event.button() != InputConstants.MOUSE_BUTTON_LEFT) return super.mouseClicked(event, consumed);
 
         int listY = listStartY();
         int entryHeight = entryHeight();

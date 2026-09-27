@@ -31,7 +31,7 @@ public class VillagerNameplateRenderer {
 
         poseStack.pushPose();
         poseStack.translate(attachment.x, attachment.y + 0.1, attachment.z);
-        poseStack.mulPose(camera.orientation);
+        poseStack.rotate(camera.orientation);
         poseStack.scale(0.025F, -0.025F, 0.025F);
 
         float x = -mc.font.width(text) / 2.0F;

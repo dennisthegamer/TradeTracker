@@ -1,5 +1,6 @@
 package de.dennisthegamer.tradetracker.screen;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
@@ -72,7 +73,7 @@ public abstract class TradeTrackerTabScreen extends Screen {
      */
     protected boolean handleSidebarClick(MouseButtonEvent event) {
         if (event.x() >= SIDEBAR_WIDTH || event.y() < HEADER_HEIGHT) return false;
-        if (event.button() != 0) return true;
+        if (event.button() != InputConstants.MOUSE_BUTTON_LEFT) return true;
 
         int y = HEADER_HEIGHT + PADDING;
         for (Tab t : Tab.values()) {

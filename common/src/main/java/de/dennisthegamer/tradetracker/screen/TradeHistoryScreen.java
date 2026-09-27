@@ -8,7 +8,7 @@ import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.client.resources.language.I18n;
 import net.minecraft.network.chat.Component;
-import org.lwjgl.glfw.GLFW;
+import com.mojang.blaze3d.platform.InputConstants;
 
 import org.jetbrains.annotations.NotNull;
 
@@ -212,7 +212,7 @@ public class TradeHistoryScreen extends TradeTrackerTabScreen {
         int keyCode = event.key();
 
         // R = Reset Session
-        if (keyCode == GLFW.GLFW_KEY_R) {
+        if (keyCode == InputConstants.KEY_R) {
             session.deleteSavedSession();
             session.reset();
             professions.clear();
@@ -225,7 +225,7 @@ public class TradeHistoryScreen extends TradeTrackerTabScreen {
         }
 
         // F = Cycle Filter
-        if (keyCode == GLFW.GLFW_KEY_F) {
+        if (keyCode == InputConstants.KEY_F) {
             FilterMode[] modes = FilterMode.values();
             filterMode = modes[(filterMode.ordinal() + 1) % modes.length];
             rightScrollOffset = 0;
@@ -233,7 +233,7 @@ public class TradeHistoryScreen extends TradeTrackerTabScreen {
         }
 
         // Escape = close
-        if (keyCode == GLFW.GLFW_KEY_ESCAPE) {
+        if (keyCode == InputConstants.KEY_ESCAPE) {
             this.onClose();
             return true;
         }
@@ -251,7 +251,7 @@ public class TradeHistoryScreen extends TradeTrackerTabScreen {
 
         if (handleSidebarClick(event)) return true;
 
-        if (button == 0) {
+        if (button == InputConstants.MOUSE_BUTTON_LEFT) {
             int leftPanelX = contentX();
             int leftPanelWidth = (this.width - leftPanelX) / 3;
             int headerHeight = 30;
