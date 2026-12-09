@@ -16,12 +16,21 @@ A Minecraft mod for Fabric and NeoForge that automatically tracks and analyzes a
 
 ## Compatibility
 
-- **Minecraft**: 26.2
-- **Loaders**: Fabric & NeoForge
-- **Fabric Loader**: 0.19.2+ (Fabric)
-- **Fabric API**: Required (Fabric)
-- **Java**: 25+
-- **ModMenu** + **YACL**: Required for the in-game config screen on Fabric (on NeoForge the config screen is reachable from the mod list)
+There is a separate download for every Minecraft version – pick the file that matches your game version and mod loader.
+
+| Minecraft | Fabric | NeoForge | Java |
+|---|:---:|:---:|:---:|
+| 26.4 | ✅ | ✅¹ | 25+ |
+| 26.3 | ✅ | ✅ | 25+ |
+| 26.2 | ✅ | ✅ | 25+ |
+| 26.1 – 26.1.2 | ✅ | 26.1.2 only | 25+ |
+
+¹ Requires NeoForge 26.4.0.0-beta or newer.
+
+- **Fabric API** – required on Fabric
+- **YACL** (YetAnotherConfigLib) – optional, adds the in-game config screen
+- **Mod Menu** – optional, Fabric only: opens the config screen from the mod list
+- **Server** – client-side only, not needed on the server
 
 ## Download
 

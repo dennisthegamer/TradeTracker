@@ -10,19 +10,22 @@ displayName = "TradeTracker"
 displayURL = "https://modrinth.com/mod/tradetracker"
 description = '''Tracks all Villager trades, calculates Emerald profit/loss, and displays a full trade history with efficiency analysis.'''
 authors = "Dennis_thegamer"
+# logoFile for older NeoForge; iconFile (26.3+) silences the deprecation warning,
+# which on 26.4.0.0-beta opens a warning screen that crashes during narration.
 logoFile = "assets/tradetracker/icon.png"
+iconFile = "assets/tradetracker/icon.png"
 
 [[dependencies.tradetracker]]
 modId = "neoforge"
 type = "required"
-versionRange = "[26.3.0.0-beta,)"
+versionRange = "[26.4.0.0-beta,)"
 ordering = "NONE"
 side = "CLIENT"
 
 [[dependencies.tradetracker]]
 modId = "minecraft"
 type = "required"
-versionRange = "[26.3,26.4)"
+versionRange = "[26.4,26.5)"
 ordering = "NONE"
 side = "CLIENT"
 

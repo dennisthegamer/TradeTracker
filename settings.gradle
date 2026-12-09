@@ -19,4 +19,5 @@ pluginManagement {
 
 rootProject.name = 'TradeTracker'
 
+// NeoForge 26.4 wieder dabei, seit YACL 3.9.12+26.4-neoforge existiert (2026-12-09).
 include 'fabric', 'neoforge'

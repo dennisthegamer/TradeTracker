@@ -18,16 +18,27 @@ TradeTracker is a client-side mod for **Fabric and NeoForge** that automatically
 
 ## Requirements
 
-- **Minecraft**: 26.2
-- **Loaders**: Fabric or NeoForge
-- **Java**: 25 or higher
-- **Fabric only**: Fabric API (required); ModMenu + YACL (for the in-game config screen)
+There is a separate download for every Minecraft version – pick the file that matches your game version and mod loader.
+
+| Minecraft | Fabric | NeoForge | Java |
+|---|:---:|:---:|:---:|
+| 26.4 | ✅ | ✅¹ | 25+ |
+| 26.3 | ✅ | ✅ | 25+ |
+| 26.2 | ✅ | ✅ | 25+ |
+| 26.1 – 26.1.2 | ✅ | 26.1.2 only | 25+ |
+
+¹ Requires NeoForge 26.4.0.0-beta or newer.
+
+- **Fabric API** – required on Fabric
+- **YACL** (YetAnotherConfigLib) – optional, adds the in-game config screen
+- **Mod Menu** – optional, Fabric only: opens the config screen from the mod list
+- **Server** – client-side only, not needed on the server
 
 ## Installation
 
 1. Install [Fabric Loader](https://fabricmc.net/use/) or [NeoForge](https://neoforged.net/).
-2. On Fabric, add [Fabric API](https://modrinth.com/mod/fabric-api), and optionally [ModMenu](https://modrinth.com/mod/modmenu) + [YACL](https://modrinth.com/mod/yacl) for the config screen.
-3. Download the matching TradeTracker jar for your loader and drop all jars into your `mods` folder.
+2. On Fabric, add [Fabric API](https://modrinth.com/mod/fabric-api). For the config screen, optionally add [YACL](https://modrinth.com/mod/yacl) (both loaders) and, on Fabric, [ModMenu](https://modrinth.com/mod/modmenu).
+3. Download the TradeTracker jar matching your loader and Minecraft version and drop all jars into your `mods` folder.
 4. Launch Minecraft.
 
 ## Links

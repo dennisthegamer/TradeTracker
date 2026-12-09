@@ -52,7 +52,8 @@ public final class TradeTrackerNeoForge {
         event.registerAbove(
                 VanillaGuiLayers.BOSS_OVERLAY,
                 Identifier.fromNamespaceAndPath(TradeTrackerClient.MOD_ID, "tracking_arrows"),
-                TrackingArrowHud::render
+                // NeoForge 26.4: GuiLayer no longer receives a DeltaTracker
+                g -> TrackingArrowHud.render(g, g.deltaTracker())
         );
     }
 

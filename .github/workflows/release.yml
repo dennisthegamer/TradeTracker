@@ -63,6 +63,8 @@ jobs:
       - name: Collect jars from both loader subprojects
         run: |
           mkdir -p build/libs
+          # Bewusst ohne Existenz-Pruefung: fehlt ein Loader-Build, soll cp
+          # scheitern und der Lauf rot werden, statt ein halbes Release zu bauen.
           cp fabric/build/libs/*.jar build/libs/
           cp neoforge/build/libs/*.jar build/libs/
           ls -la build/libs/
@@ -160,6 +162,37 @@ jobs:
 
           For detailed installation instructions, see the [README](https://github.com/DennisTheGamer/TradeTracker/blob/${{ github.ref_name }}/README.md).
           RELEASE_BODY
+
+      - name: Verify release artifacts
+        # Ohne diese Pruefung legt der Job ein LEERES Release an: die
+        # Release-Action uebergeht fehlende Dateien stillschweigend und meldet
+        # trotzdem Erfolg (so blieben ISL 1.5.0/1.5.1 ohne Jars).
+        env:
+          EXPECTED: |
+            build/libs/tradetracker-fabric-${{ needs.build.outputs.mod_version }}+mc${{ needs.build.outputs.minecraft_range }}.jar
+            build/libs/tradetracker-fabric-${{ needs.build.outputs.mod_version }}+mc${{ needs.build.outputs.minecraft_range }}-sources.jar
+            build/libs/tradetracker-neoforge-${{ needs.build.outputs.mod_version }}+mc${{ needs.build.outputs.minecraft_range_neoforge }}.jar
+            build/libs/tradetracker-neoforge-${{ needs.build.outputs.mod_version }}+mc${{ needs.build.outputs.minecraft_range_neoforge }}-sources.jar
+        run: |
+          set -eu
+          missing=0
+          while IFS= read -r f; do
+            # bewusst als if, nicht als &&-Liste -- die loest unter bash -e aus
+            if [ -z "$f" ]; then
+              continue
+            fi
+            if [ ! -f "$f" ]; then
+              echo "::error::Release-Artefakt fehlt: $f"
+              missing=1
+            fi
+          done <<< "$EXPECTED"
+          if [ "$missing" -ne 0 ]; then
+            echo "Tatsaechlich vorhanden:"
+            find build/libs -name "*.jar" | sed "s/^/  /"
+            exit 1
+          fi
+          echo "Alle Release-Artefakte vorhanden:"
+          printf '%s\n' "$EXPECTED" | sed '/^$/d; s/^/  /'
 
       - name: Create Release
         uses: andelf/nightly-release@main

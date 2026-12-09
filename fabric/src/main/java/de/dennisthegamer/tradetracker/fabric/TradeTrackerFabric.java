@@ -33,7 +33,8 @@ public final class TradeTrackerFabric implements ClientModInitializer {
         HudElementRegistry.attachElementAfter(
                 VanillaHudElements.BOSS_BAR,
                 Identifier.fromNamespaceAndPath(TradeTrackerClient.MOD_ID, "tracking_arrows"),
-                TrackingArrowHud::render
+                // Fabric API 26.4: HudElement no longer receives a DeltaTracker
+                g -> TrackingArrowHud.render(g, g.deltaTracker())
         );
 
         // Register tick handler
